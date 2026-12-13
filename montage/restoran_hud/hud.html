@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;font-family:'Inter',sans-serif;color:#eaf6ff;overflow:hidden}
+.glass{position:absolute;border-radius:26px;border:1.5px solid rgba(170,215,255,.45);
+ background:linear-gradient(160deg,rgba(40,80,130,.38),rgba(12,28,52,.55));box-shadow:0 0 30px rgba(90,170,255,.25),inset 0 0 22px rgba(150,210,255,.12)}
+.lbl{font-size:22px;letter-spacing:3px;color:#8fd0ff;text-transform:uppercase;font-weight:600}
+.top{position:absolute;left:50px;right:50px;top:230px;display:flex;justify-content:space-between;align-items:center;font-size:26px;letter-spacing:4px;font-weight:600}
+.arc{position:absolute;left:40px;right:40px;top:290px;height:40px;border-top:2px solid rgba(160,210,255,.55);border-radius:50% 50% 0 0/100% 100% 0 0}
+.rec{color:#ff6a5a}
+.cap{position:absolute;top:345px;left:0;right:0;text-align:center;font-size:40px;font-weight:700}
+.cap small{font-size:24px;font-weight:400;color:#9fc8ea;margin-left:14px}
+.card{position:absolute;border-radius:22px;overflow:hidden;border:2px solid rgba(190,225,255,.7);box-shadow:0 0 40px rgba(90,170,255,.4);background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .n{position:absolute;left:14px;top:10px;font-size:22px;font-weight:700;text-shadow:0 0 8px #000}
+.ring{position:absolute;left:390px;top:1400px;width:300px;height:300px;border-radius:50%;border:3px solid rgba(190,230,255,.8);
+ background:radial-gradient(circle,rgba(10,20,40,.95) 0 38%,rgba(60,120,190,.25) 40% 100%);box-shadow:0 0 50px rgba(110,190,255,.6)}
+.ring i{position:absolute;left:105px;top:105px;width:90px;height:90px;border-radius:50%;background:#fff;box-shadow:0 0 30px #fff}
+.arcmenu{position:absolute;left:300px;top:1590px;width:480px;height:220px;border-radius:0 0 240px 240px;border:2px solid rgba(160,210,255,.45);border-top:none;display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:26px;font-size:26px;font-weight:600}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(170,215,255,.2);font-size:28px;font-weight:600}
+.tog:last-child{border:none}
+.sw{width:70px;height:38px;border-radius:19px;background:#3b9cff;position:relative}.sw:after{content:'';position:absolute;right:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff}
+.sw.off{background:rgba(255,255,255,.18)}.sw.off:after{right:auto;left:4px}
+</style></head><body>
+<div class="top"><span>TUZLA BALIKÇISI · МЕНЮ</span><span class="rec">● 00:03:14</span><span>3 / 5 ✓</span></div>
+<div class="arc"></div>
+<div class="cap">03 · Levrek Sarma<small>листай, чтобы выбрать</small></div>
+
+<div class="card" style="left:150px;top:430px;width:230px;height:300px;transform:perspective(900px) rotateY(32deg);opacity:.85"><img src="photos/dil_pane.png"><span class="n">02</span></div>
+<div class="card" style="left:360px;top:410px;width:360px;height:380px"><img src="photos/levrek_sarma.png"><span class="n">03</span></div>
+<div class="card" style="left:700px;top:430px;width:230px;height:300px;transform:perspective(900px) rotateY(-32deg);opacity:.85"><img src="photos/kalamar_makarna.png"><span class="n">04</span></div>
+
+<div class="glass" style="left:40px;top:820px;width:380px;height:250px;padding:26px">
+ <div class="lbl">Сейчас</div><div style="font-size:38px;font-weight:700;margin-top:10px">Levrek Sarma</div>
+ <div style="font-size:26px;color:#a9d2f0;margin-top:8px">135 г · 260 ккал</div>
+ <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:22px"><div style="width:62%;height:100%;border-radius:3px;background:#5cb4ff"></div></div></div>
+
+<div class="glass" style="left:40px;top:1110px;width:380px;height:210px;padding:26px">
+ <div class="lbl">Цена</div><div style="font-size:92px;font-weight:800;margin-top:2px;line-height:1.1">245 ₺</div></div>
+
+<div class="glass" style="left:650px;top:820px;width:390px;height:300px;padding:24px 28px">
+ <div class="lbl" style="margin-bottom:6px">Состав · аллергены</div>
+ <div class="tog">Süt<div class="sw"></div></div><div class="tog">Gluten<div class="sw"></div></div>
+ <div class="tog">Balık<div class="sw"></div></div><div class="tog">Soya<div class="sw off"></div></div></div>
+
+<div class="glass" style="left:650px;top:1160px;width:390px;height:160px;padding:24px 28px">
+ <div class="lbl">Özel ara sıcak</div><div style="font-size:34px;font-weight:700;margin-top:10px">Balık Mezeleri</div></div>
+
+<div class="ring"><i></i></div>
+<div class="arcmenu"><span>Меню</span><span>Заказ</span><span>Столик</span></div>
+</body></html>
