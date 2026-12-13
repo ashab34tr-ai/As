@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;font-family:'Inter',sans-serif;color:#eaf6ff;overflow:hidden}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.glass{border-radius:26px;border:1.5px solid rgba(170,215,255,.5);
+ background:linear-gradient(160deg,rgba(40,80,130,.5),rgba(10,24,48,.68));box-shadow:0 0 30px rgba(90,170,255,.28),inset 0 0 22px rgba(150,210,255,.12)}
+.lbl{font-size:22px;letter-spacing:3px;color:#8fd0ff;text-transform:uppercase;font-weight:600}
+#top{left:50px;right:50px;top:230px;display:flex;justify-content:space-between;font-size:27px;letter-spacing:4px;font-weight:700;text-shadow:0 0 10px #000}
+#arc{left:40px;right:40px;top:292px;height:40px;border-top:2px solid rgba(160,210,255,.6);border-radius:50% 50% 0 0/100% 100% 0 0}
+#cap{left:0;right:0;top:345px;text-align:center;font-size:40px;font-weight:700;text-shadow:0 0 12px #000}
+#cap small{font-size:24px;font-weight:500;color:#b5d8f2;margin-left:14px}
+.card{position:absolute;left:0;top:420px;width:330px;height:360px;border-radius:22px;overflow:hidden;border:2px solid rgba(190,225,255,.75);background:#000;will-change:transform,opacity}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .n{position:absolute;left:14px;top:10px;font-size:22px;font-weight:700;text-shadow:0 0 8px #000}
+.tog{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(170,215,255,.18);font-size:26px;font-weight:600}
+.tog:last-child{border:none}
+.sw{width:62px;height:34px;border-radius:17px;background:#3b9cff;position:relative}.sw:after{content:'';position:absolute;right:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff}
+.sw.off{background:rgba(255,255,255,.18)}.sw.off:after{right:auto;left:4px}
+#ring{left:55px;top:1400px;width:240px;height:240px;border-radius:50%;border:3px solid rgba(190,230,255,.85);
+ background:radial-gradient(circle,rgba(10,20,40,.95) 0 38%,rgba(60,120,190,.28) 40% 100%);box-shadow:0 0 50px rgba(110,190,255,.6)}
+#ring i{position:absolute;left:80px;top:80px;width:80px;height:80px;border-radius:50%;background:#fff;box-shadow:0 0 30px #fff}
+#order{left:40px;top:1665px;width:300px;height:84px;border-radius:42px;border:2px solid rgba(190,230,255,.85);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;letter-spacing:2px;background:linear-gradient(160deg,rgba(60,130,210,.55),rgba(14,34,66,.8));box-shadow:0 0 30px rgba(110,190,255,.5)}
+#sel{left:0;right:0;top:812px;text-align:center;font-size:30px;font-weight:800;letter-spacing:6px;color:#7dffb0;text-shadow:0 0 18px rgba(80,255,150,.8)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#snap{left:340px;top:700px;width:400px;height:400px;border-radius:50%;border:4px solid rgba(190,230,255,.9);opacity:0}
+</style></head><body>
+<div class="el" id="top"><span>TUZLA BALIKÇISI · МЕНЮ</span><span id="rec" style="color:#ff6a5a">● 00:00:00</span><span id="cnt">1 / 5</span></div>
+<div class="el" id="arc"></div>
+<div class="el" id="cap"></div>
+<div id="cards"></div>
+<div class="el glass" id="pNow" style="left:40px;top:830px;width:380px;height:190px;padding:26px">
+ <div class="lbl">Сейчас</div><div id="nName" style="font-size:34px;font-weight:700;margin-top:10px;line-height:1.15"></div>
+ <div id="nSub" style="font-size:26px;color:#a9d2f0;margin-top:10px"></div></div>
+<div class="el glass" id="pPrice" style="left:40px;top:1050px;width:380px;height:220px;padding:26px">
+ <div class="lbl">Цена</div><div id="price" style="font-size:96px;font-weight:800;line-height:1.1;margin-top:6px"></div></div>
+<div class="el glass" id="pAll" style="left:650px;top:830px;width:390px;height:440px;padding:24px 28px">
+ <div class="lbl" style="margin-bottom:4px">Состав · аллергены</div><div id="togs"></div></div>
+<div class="el glass" id="pCat" style="left:650px;top:1300px;width:390px;height:130px;padding:22px 28px">
+ <div class="lbl">Özel ara sıcak</div><div style="font-size:32px;font-weight:700;margin-top:8px">Balık Mezeleri</div></div>
+<div class="el" id="ring"><i></i></div>
+<div class="el" id="order">ЗАКАЗ</div>
+<div class="el" id="sel">ВЫБРАНО ✓</div>
+<div class="el" id="snap"></div>
+<div id="flash"></div>
+<script>
+const D=[
+ {n:'Levrek Dolma',img:'levrek_dolma',p:245,k:195,g:175,a:[1,1,1,1,0,0]},
+ {n:'Dil Pane',img:'dil_pane',p:185,k:142,g:130,a:[1,1,1,1,0,0]},
+ {n:'Levrek Sarma',img:'levrek_sarma',p:245,k:260,g:135,a:[1,0,1,1,1,0]},
+ {n:'Kalamar Karidesli Makarna',img:'kalamar_makarna',p:270,k:560,g:200,a:[0,0,1,0,1,1]},
+ {n:'Tereyağı Levrek Izgara',img:'tereyagi_levrek',p:180,k:250,g:100,a:[1,0,1,1,1,0]}];
+const AL=['Süt','Yumurta','Gluten','Balık','Soya','Kalamar · Karides'];
+const SW=[[4.15,1],[4.85,1],[5.85,1],[6.65,1],[7.4,-1]];
+const T_SNAP=.85,T_CUT=1.85,T_SEL=9.85,T_ORD=11.15;
+const E=x=>{x=Math.min(1,Math.max(0,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+const cards=document.getElementById('cards');
+D.forEach((d,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<img src="photos/${d.img}.png"><span class="n">0${i+1}</span>`;cards.appendChild(c)});
+const tg=document.getElementById('togs');AL.forEach(a=>{const r=document.createElement('div');r.className='tog';r.innerHTML=`${a}<div class="sw"></div>`;tg.appendChild(r)});
+const $=id=>document.getElementById(id);
+function appear(id,t,delay,dy=30){const el=$(id);const k=E((t-T_SNAP-delay)/.5);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dy}px) scale(${.96+.04*k})`;return k}
+let lastIdx=-1;
+window.setT=function(t){
+ let pos=0;for(const [ts,d] of SW)pos+=d*E((t-ts)/.45);
+ const idx=cl(Math.round(pos),0,4);
+ const sel=t>=T_SEL;const kS=E((t-T_SEL)/.35);
+ // entrances
+ appear('top',t,0,-20);appear('arc',t,.05,-10);appear('cap',t,.15,-10);
+ appear('pNow',t,.25);appear('pPrice',t,.35);appear('pAll',t,.3);appear('pCat',t,.45);
+ const kr=appear('ring',t,.5,40);
+ // cards
+ const kc=E((t-T_SNAP-.2)/.6);
+ [...cards.children].forEach((c,i)=>{const d=i-pos;const ad=Math.abs(d);
+  const x=540+d*235-165;const rot=cl(-d*34,-38,38);const sc=1-.2*Math.min(ad,1.6)+(sel&&i===idx?.14*kS:0);
+  let op=cl(1-.32*ad,0,1)*kc;if(ad>2.3)op=0;if(sel&&i!==idx)op*=1-.7*kS;
+  c.style.transform=`translateX(${x}px) translateY(${(1-kc)*40}px) perspective(900px) rotateY(${rot}deg) scale(${sc})`;
+  c.style.opacity=op;c.style.zIndex=Math.round(10-ad*3);
+  c.style.boxShadow=(i===idx)?`0 0 ${40+50*kS}px rgba(${sel?'100,255,170':'90,170,255'},${.4+.4*kS})`:'none';
+  c.style.borderColor=(sel&&i===idx)?`rgba(125,255,176,${.4+.6*kS})`:'rgba(190,225,255,.75)'});
+ // texts
+ if(idx!==lastIdx){const d=D[idx];$('nName').textContent=d.n;$('nSub').textContent=`${d.g} г · ${d.k} ккал`;$('price').textContent=`${d.p} ₺`;
+  [...tg.children].forEach((r,i)=>r.lastChild.className='sw'+(d.a[i]?'':' off'));lastIdx=idx}
+ $('cap').innerHTML=`0${idx+1} · ${D[idx].n}<small>${sel?'выбрано':'листай, чтобы выбрать'}</small>`;
+ $('cnt').textContent=`${idx+1} / 5`;
+ const s=Math.floor(t);$('rec').textContent=`● 00:00:${String(s).padStart(2,'0')}`;
+ // select
+ $('sel').style.opacity=sel?kS*(t<T_SEL+1.6?1:Math.max(0,1-(t-T_SEL-1.6)/.4)):0;
+ $('sel').style.transform=`translateY(${(1-kS)*20}px)`;
+ // order button
+ const ko=E((t-T_ORD)/.4);const pulse=ko*(.5+.5*Math.sin((t-T_ORD)*6));
+ $('order').style.opacity=ko;$('order').style.transform=`translateY(${(1-ko)*30}px) scale(${1+.04*pulse})`;
+ $('order').style.boxShadow=`0 0 ${30+40*pulse}px rgba(110,190,255,${.5+.4*pulse})`;
+ $('order').textContent=`ЗАКАЗ · ${D[idx].p} ₺`;
+ // ring pulse on swipes
+ let sw=0;for(const [ts] of SW)sw=Math.max(sw,1-Math.min(1,Math.abs(t-ts-.1)/.25));
+ $('ring').firstChild.style.transform=`scale(${1+.25*sw})`;
+ // snap shockwave
+ const ks=cl((t-T_SNAP)/.5,0,1);$('snap').style.opacity=(t>=T_SNAP&&ks<1)?(1-ks)*.9:0;$('snap').style.transform=`scale(${.2+ks*2.2})`;
+ // flash (hides the cut)
+ $('flash').style.opacity=Math.max(0,1-Math.abs(t-T_CUT)/.09)*.85;
+};
+</script></body></html>
