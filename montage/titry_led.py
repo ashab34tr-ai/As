@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Титры «Лёд»: субтитры на холодной матовой стеклянной плашке, слова по одному, ключевое слово ледяным голубым.
-titry_led.py src.mp4 words.json out.mp4 [Manrope.ttf]
+titry_led.py src.mp4 words.json out.mp4 [Manrope.ttf] [--plate]  (--plate вернёт стеклянную плашку)
 words.json: [[слово, начало, конец], ...] из faster-whisper. Фразы ниже: * вокруг слова = ключевое, | = перенос строки."""
 import sys, json, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -37,6 +37,7 @@ PHRASES = """только *никому*
 не моё.
 *Тимура.*""".split("\n")
 
+PLATE = "--plate" in sys.argv; sys.argv = [x for x in sys.argv if x != "--plate"]  # стеклянная плашка: по умолчанию выключена
 src, wjson, out = sys.argv[1:4]
 font_path = sys.argv[4] if len(sys.argv) > 4 else "Manrope.ttf"
 ICE, GLOW, WHITE = (176, 228, 255), (90, 185, 255), (246, 250, 255)
@@ -73,7 +74,9 @@ def layer_for(tk):
     if tk["key"]:
         g = Image.new("RGBA", L.size, (0,0,0,0)); ImageDraw.Draw(g).text((m, m), tk["t"], font=font, fill=GLOW + (255,))
         L.alpha_composite(g.filter(ImageFilter.GaussianBlur(9*K)))
-    sh = Image.new("RGBA", L.size, (0,0,0,0)); ImageDraw.Draw(sh).text((m, m + int(2*K)), tk["t"], font=font, fill=(4, 10, 18, 170))
+    sh = Image.new("RGBA", L.size, (0,0,0,0)); ImageDraw.Draw(sh).text((m, m + int(2*K)), tk["t"], font=font, fill=(4, 10, 18, 170 if PLATE else 255))
+    if not PLATE:  # без плашки: широкая мягкая тень, чтобы текст читался на светлом поле
+        wide = sh.filter(ImageFilter.GaussianBlur(9*K)); L.alpha_composite(wide); L.alpha_composite(wide)
     L.alpha_composite(sh.filter(ImageFilter.GaussianBlur(3*K)))
     ImageDraw.Draw(L).text((m, m), tk["t"], font=font, fill=(ICE if tk["key"] else WHITE) + (255,))
     return L, m, w
@@ -118,7 +121,8 @@ while True:
         bl = cv2.GaussianBlur(big, (0,0), 13*K)[y-max(0,y-pad):, x-max(0,x-pad):][:ph, :pw].astype(np.float32)
         gl = bl*0.50 + GLASS*0.50                                   # матовое тёмно-синее стекло
         da = p["deco"][..., 3:4]/255; gl = gl*(1-da) + p["deco"][..., 2::-1]*da
-        m = p["mask"]*a; fr[y:y+ph, x:x+pw] = (reg*(1-m) + gl*m).astype(np.uint8)
+        m = p["mask"]*a
+        if PLATE: fr[y:y+ph, x:x+pw] = (reg*(1-m) + gl*m).astype(np.uint8)
         for r in p["rows"]:
             for tk in r:
                 k = (t - (tk["s"] - 0.05)) / 0.17
