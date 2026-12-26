@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(Manrope.ttf);font-weight:200 800}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M}
+.w{position:absolute;left:0;right:0;top:765px;text-align:center;font-weight:800;font-size:262px;letter-spacing:-7px;color:#b0e4ff}
+.w span{display:inline-block}
+</style></head><body><div class="w" id="a"></div><script>
+const W='смотри',a=document.getElementById('a');[...W].forEach(c=>{const s=document.createElement('span');s.textContent=c;a.appendChild(s)});
+const E=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,4)},c=x=>Math.min(1,Math.max(0,x));
+window.setT=t=>{[...a.children].forEach((s,i)=>{const d=.55+i*.045,k=E((t-d)/.6);s.style.opacity=c((t-d)/.1);s.style.transform=`translateY(${(1-k)*430}px)`});
+a.style.transform=`scale(${1+.012*t})`};setT(0)
+</script></body></html>
